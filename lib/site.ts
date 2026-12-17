@@ -1,5 +1,5 @@
 // Satu sumber data bisnis untuk metadata, sitemap, robots, JSON-LD, dan llms.txt.
-export const SITE_URL = 'https://imeldasalon.com'
+export const SITE_URL = 'https://www.imeldasalon.com'
 
 export const business = {
   name: 'Imelda Salon',
