@@ -3,6 +3,8 @@ import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Playfair_Display, Great_Vibes } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { SITE_URL, business } from "@/lib/site"
+import { services } from "@/lib/services"
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair" })
@@ -36,9 +38,11 @@ export const metadata: Metadata = {
     "Salon Kecantikan Tarutung",
   ],
 
-  // ✅ CANONICAL URL
+  metadataBase: new URL(SITE_URL),
+
+  // ✅ CANONICAL URL: "./" = URL halaman itu sendiri, jadi tiap halaman punya canonical masing-masing
   alternates: {
-    canonical: "https://imelda-salon.vercel.app",
+    canonical: "./",
   },
 
   // ✅ OPEN GRAPH (SEO + SHARE FB/WA)
@@ -46,7 +50,7 @@ export const metadata: Metadata = {
     title: "Imelda Salon Tarutung | Salon & Makeup Artist Garoga",
     description:
       "Salon kecantikan profesional di Garoga & Tarutung. Layanan rambut, makeup artist, dan rias pengantin.",
-    url: "https://imelda-salon.vercel.app",
+    url: "./",
     siteName: "Imelda Salon",
     locale: "id_ID",
     type: "website",
@@ -62,6 +66,44 @@ export const metadata: Metadata = {
   icons: {
     icon: "/apple-icon.png",
     apple: "/apple-icon.png",
+  },
+}
+
+// Schema.org BeautySalon untuk seluruh situs. Halaman layanan merujuk ke sini lewat @id.
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "@id": `${SITE_URL}/#salon`,
+  name: business.name,
+  description: business.description,
+  url: SITE_URL,
+  image: `${SITE_URL}/apple-icon.png`,
+  telephone: business.phone,
+  priceRange: "Rp15.000 - Rp2.000.000",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: "ID",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng },
+  hasMap: business.maps,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: business.hours.opens,
+    closes: business.hours.closes,
+  },
+  areaServed: business.areaServed.map((name) => ({ "@type": "City", name })),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Layanan Imelda Salon",
+    itemListElement: services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `${s.title} ${s.script}`, description: s.description, url: `${SITE_URL}/layanan/${s.slug}` },
+    })),
   },
 }
 
@@ -81,6 +123,7 @@ export default function RootLayout({
           <MobileNav />
         </LanguageProvider>
         <Analytics />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       </body>
     </html>
   )

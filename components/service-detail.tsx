@@ -1,6 +1,7 @@
 // Template halaman detail layanan (feminin & eksklusif). Tiap /layanan/<slug>/page.tsx
-// hanya mengisi data ServiceDetail lalu merender <ServiceDetailPage data={...} />.
+// mengambil data dari lib/service-details.ts lalu merender <ServiceDetailPage data={...} />.
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/site'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Bow, Sprig, Divider, SectionTitle } from '@/components/ornaments'
@@ -282,11 +283,11 @@ export function ServiceDetailPage({ data: d }: { data: ServiceDetail }) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'BeautySalon',
-            name: 'Imelda Salon',
-            telephone: '+6282285310686',
-            address: { '@type': 'PostalAddress', addressLocality: 'Tarutung', addressRegion: 'Sumatera Utara', addressCountry: 'ID' },
-            makesOffer: { '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${d.name} Tarutung`, description: d.description } },
+            '@type': 'Service',
+            name: `${d.name} Tarutung`,
+            description: d.description,
+            provider: { '@id': `${SITE_URL}/#salon` },
+            areaServed: 'Tarutung, Tapanuli Utara',
           }),
         }}
       />

@@ -6,25 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-
-const faqs = [
-  {
-    q: "Apakah perlu booking sebelum datang?",
-    a: "Sangat disarankan untuk melakukan booking minimal 1 hari sebelumnya agar kami bisa memastikan ketersediaan waktu untuk Anda, terutama untuk layanan Makeup dan Hairdo."
-  },
-  {
-    q: "Layanan apa saja yang tersedia di Imelda Salon?",
-    a: "Kami menyediakan berbagai layanan mulai dari potong rambut, styling, pewarnaan, creambath, facial, nail art, hingga MUA profesional untuk pengantin dan wisuda."
-  },
-  {
-    q: "Apakah menerima MUA panggilan?",
-    a: "Ya, kami menerima layanan MUA panggilan (on-site) untuk area Tarutung dan sekitarnya. Silakan hubungi kami melalui WhatsApp untuk detail biaya transport."
-  },
-  {
-    q: "Produk apa yang digunakan untuk perawatan rambut?",
-    a: "Kami hanya menggunakan produk berkualitas tinggi yang sudah terpercaya dan aman untuk kesehatan rambut serta kulit kepala Anda."
-  }
-]
+import { faqs } from "@/lib/site"
 
 export function FAQ() {
   return (
